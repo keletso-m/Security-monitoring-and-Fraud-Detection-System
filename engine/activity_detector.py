@@ -98,6 +98,8 @@ def _parse_hour(timestamp: str) -> int | None:
     """Extract UTC hour from an ISO-8601 timestamp string. Returns None on failure."""
     try:
         dt = datetime.fromisoformat(timestamp.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)  # naive = UTC, not local
         return dt.astimezone(timezone.utc).hour
     except (ValueError, AttributeError):
         return None
