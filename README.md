@@ -225,7 +225,6 @@ db/             SQLite database (git-ignored)
 Sentinel is a working project under active development. Being upfront about where it stands:
 
 - **Dashboard coverage.** The React dashboard shows incidents and an overview, but not every capability the backend now has. Closing that gap is the next UI task.
-- **Test suite.** 80 tests pass and 5 in `tests/test_engine.py` currently fail; they check the blended scoring and appear to lag behind recent engine changes.
 - **Dashboard limits.** The Overview reads the latest 200 incidents and the Incidents page the latest 500, so totals on screen level off at those numbers while the simulator runs.
 - **Incident counts in MCP.** Tool totals are computed from a capped query, so very large databases will under-report. Server-side `COUNT` queries will replace this.
 - **Voice routing.** Keyword-based, as described above.
@@ -235,7 +234,7 @@ Sentinel is a working project under active development. Being upfront about wher
 - Authentication on the MCP endpoint, following the MCP authorization specification
 - LLM-based tool selection in the voice demo
 - Bring the dashboard up to parity with the backend
-- Fix and extend the test suite, and run it in CI
+- Run the test suite in CI
 - Server-side counts so totals are not limited by list size
 - Per-IP rate limiting and alert routing by severity
 - Real data sources beyond the simulator
