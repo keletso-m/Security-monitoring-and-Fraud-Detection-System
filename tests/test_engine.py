@@ -280,7 +280,7 @@ class TestRiskEngine:
 
     # Patch _persist so tests never touch the database
     def _evaluate(self, activity, transaction, context=None):
-        with patch("engine.risk_engine._persist"):
+        with patch("engine.risk_engine._persist", return_value=1):
             return evaluate(activity, transaction, context=context)
 
     # Alert level assignment
@@ -309,22 +309,31 @@ class TestRiskEngine:
         assert result.alert_level == "LOW"
 
     def test_activity_only_blended_correctly(self):
-        """activity=100, transaction=0 → 100*0.55 + 0*0.45 = 55 → HIGH"""
+        """activity alone at 100 reaches CRITICAL"""
         result = self._evaluate(
             {"activity_score": 100, "reasons": ["test"]},
             zero_transaction()
         )
-        assert result.risk_score == 55
-        assert result.alert_level == "HIGH"
+        assert result.risk_score == 100
+        assert result.alert_level == "CRITICAL"
 
     def test_transaction_only_blended_correctly(self):
-        """activity=0, transaction=100 → 0*0.55 + 100*0.45 = 45 → MEDIUM"""
+        """transaction alone at 100 reaches CRITICAL (must never be ignored)"""
         result = self._evaluate(
             zero_activity(),
             {"transaction_score": 100, "reasons": ["test"]}
         )
-        assert result.risk_score == 45
-        assert result.alert_level == "MEDIUM"
+        assert result.risk_score == 100
+        assert result.alert_level == "CRITICAL"
+
+    def test_detectors_reinforce_each_other(self):
+        """noisy-OR: 60 and 50 combine to 100*(1-0.4*0.5) = 80 → CRITICAL"""
+        result = self._evaluate(
+            {"activity_score": 60, "reasons": ["a"]},
+            {"transaction_score": 50, "reasons": ["t"]}
+        )
+        assert result.risk_score == 80
+        assert result.alert_level == "CRITICAL"
 
     def test_both_detectors_fire_critical(self):
         """activity=100, transaction=100 → 100 → CRITICAL. Most important test."""
@@ -354,8 +363,7 @@ class TestRiskEngine:
 
     def test_result_has_incident_id(self):
         result = self._evaluate(zero_activity(), zero_transaction())
-        assert result.incident_id
-        assert len(result.incident_id) == 36   # UUID format
+        assert isinstance(result.incident_id, int)
 
     def test_result_has_timestamp(self):
         result = self._evaluate(zero_activity(), zero_transaction())

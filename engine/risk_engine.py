@@ -13,8 +13,6 @@ ROOT    = Path(__file__).resolve().parent.parent
 DB_PATH = ROOT / "db" / "incidents.db"
 
 #  Blending weights 
-WEIGHT_ACTIVITY:    float = 1.0
-WEIGHT_TRANSACTION: float = 0.0
 
 #  alert level thresholds 
 LEVEL_CRITICAL: int = 75
@@ -69,8 +67,8 @@ def evaluate(
     activity_score    = int(activity_result.get("activity_score", 0))
     transaction_score = int(transaction_result.get("transaction_score", 0))
 
-    blended     = int(activity_score * WEIGHT_ACTIVITY + transaction_score * WEIGHT_TRANSACTION)
-    final_score = _clamp(blended)
+    blended     = 100 * (1 - (1 - activity_score / 100) * (1 - transaction_score / 100))
+    final_score = _clamp(int(round(blended)))
     alert_level = _assign_level(final_score)
 
     all_reasons = (
