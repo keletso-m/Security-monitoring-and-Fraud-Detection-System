@@ -450,3 +450,16 @@ class TestFullPipeline:
         assert result.alert_level == "CRITICAL"
         assert result.risk_score == 100
         assert len(result.reasons) == 8   # all 8 flags fired
+
+def test_naive_timestamp_treated_as_utc(monkeypatch):
+    """Naive timestamps must not depend on the machine's local timezone."""
+    import time
+    from engine.activity_detector import _parse_hour
+    monkeypatch.setenv("TZ", "Africa/Johannesburg")
+    time.tzset()
+    try:
+        assert _parse_hour("2026-12-01T00:30:00") == 0
+        assert _parse_hour("2026-12-01T05:30:00") == 5
+    finally:
+        monkeypatch.undo()
+        time.tzset()
