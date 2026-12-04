@@ -6,7 +6,7 @@ Sentinel watches user activity and transactions, scores each event for risk from
 
 ![Sentinel demo](docs/dashboard.gif)
 
-![Dashboard overview](docs/screenshots/dashboard_overview.png)
+
 
 ![Incidents and detail panel](docs/screenshots/incidents_and_detail_panel.png)
 
