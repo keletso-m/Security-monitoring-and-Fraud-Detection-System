@@ -4,7 +4,11 @@
 
 Sentinel watches user activity and transactions, scores each event for risk from 0 to 100, and raises an incident when something looks dangerous, always with the exact reasons behind the score. You can work with those incidents in a live web dashboard, through a REST API, or by asking an AI assistant, by voice if you like, through a built-in [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server.
 
-<!-- Add screenshots here: docs/dashboard.png and docs/voice-demo.png -->
+![Sentinel demo](docs/dashboard.gif)
+
+![Dashboard overview](docs/screenshots/dashboard_overview.png)
+
+![Incidents and detail panel](docs/screenshots/incidents_and_detail_panel.png)
 
 ---
 
@@ -234,7 +238,6 @@ Sentinel is a working project under active development. Being upfront about wher
 - Authentication on the MCP endpoint, following the MCP authorization specification
 - LLM-based tool selection in the voice demo
 - Bring the dashboard up to parity with the backend
-- Run the test suite in CI
 - Server-side counts so totals are not limited by list size
 - Per-IP rate limiting and alert routing by severity
 - Real data sources beyond the simulator
