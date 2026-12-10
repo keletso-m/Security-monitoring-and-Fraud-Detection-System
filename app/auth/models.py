@@ -2,9 +2,9 @@ import sqlite3
 from passlib.context import CryptContext
 from pathlib import Path
 
-Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
 
 DB_PATH = "db/incidents.db"
+Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto") #hashing algorithm for passwords and adding salt to the password
 
