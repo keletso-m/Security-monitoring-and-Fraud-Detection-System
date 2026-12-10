@@ -4,3 +4,5 @@ pydantic==2.9.2
 pytest==8.3.3
 twilio
 python-dotenv
+httpx
+httpx
