@@ -5,7 +5,6 @@ pytest==8.3.3
 twilio
 python-dotenv
 httpx
-httpx
 python-jose[cryptography]
 passlib[bcrypt]
 bcrypt==4.0.1

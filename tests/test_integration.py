@@ -8,6 +8,7 @@ from unittest.mock import patch
 import sys
 from pathlib import Path
 import uuid
+import sqlite3
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -15,6 +16,8 @@ sys.path.insert(0, str(ROOT))
 from app.main import app
 
 client = TestClient(app)
+DB_PATH = "db/incidents.db"
+Path(DB_PATH).parent.mkdir(parents=True, exist_ok=True)
 
 #helpers 
 
